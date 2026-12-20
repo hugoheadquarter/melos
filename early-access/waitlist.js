@@ -155,6 +155,11 @@
     message.textContent = '';
     email.removeAttribute('aria-invalid');
   });
+  // On iOS, blurring on press re-centers the form before the click lands.
+  // Keep focus through the tap. Only a valid submission dismisses the keyboard.
+  submit.addEventListener('mousedown', event => {
+    if (event.button === 0 && document.activeElement === email) event.preventDefault();
+  });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submit.disabled || saved) return;
@@ -164,13 +169,13 @@
       receipt = randomHex(32);
       previousAddress = address;
     }
-    email.blur();
     message.textContent = '';
     email.removeAttribute('aria-invalid');
     submit.disabled = true;
-    email.readOnly = true;
-    submit.textContent = 'Saving…';
+    submit.textContent = 'Submitting…';
     form.setAttribute('aria-busy', 'true');
+    email.readOnly = true;
+    email.blur();
     signal('signup_attempted');
     try {
       const response = await request('signup', {email: address, company: $('company').value, receipt});
@@ -178,7 +183,7 @@
       form.reset();
       previousAddress = '';
       if (response.popular) {
-        $('wave').textContent = '1,000+ people have joined the list. We’re sending invites in small batches. We’ll email you when your spot opens up.';
+        $('wave').append(document.createElement('br'), '1,000+ people have joined the list.');
       }
       show('joined', 'welcome');
     } catch (err) {
