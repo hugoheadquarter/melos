@@ -117,6 +117,7 @@
       const response = await fetch(endpoint, {
         method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer',
         cache: 'no-store', keepalive: true, signal: controller.signal,
+        priority: op === 'signup' ? 'high' : op === 'survey' ? 'auto' : 'low',
         headers: {'Content-Type':'text/plain;charset=UTF-8'},
         body: JSON.stringify({...base, seconds: elapsed(), op, ...data})
       });
@@ -126,11 +127,11 @@
       return result;
     } finally { clearTimeout(timeout); }
   }
-  // The host provides a country code. Discard all other trace fields immediately.
-  async function measureView() {
+  // Only analytics waits for this optional lookup. Playback and signup run independently.
+  async function lookupCountry() {
     if (!privateMode && location.hostname.endsWith('mymelos.com')) {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 550);
+      const timeout = setTimeout(() => controller.abort(), 3000);
       try {
         const r = await fetch('/cdn-cgi/trace', {
           signal: controller.signal, credentials: 'omit', cache: 'no-store',
@@ -140,9 +141,17 @@
       } catch { /* Optional context never blocks the form. */ }
       finally { clearTimeout(timeout); }
     }
-    return request('view', {}, 6500).catch(() => {});
   }
-  const viewed = measureView();
+  // Count a quick submission or exit even if the lookup is still pending.
+  let viewRequest;
+  function reportView() {
+    return viewRequest ??= request('view', {}, 6500).catch(() => {});
+  }
+  const viewed = lookupCountry().then(reportView);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) void reportView();
+  });
+  window.addEventListener('pagehide', reportView, {once: true});
   function signal(event, extra = {}) {
     if (privateMode) return;
     const seconds = elapsed();
@@ -197,6 +206,7 @@
     form.setAttribute('aria-busy', 'true');
     email.readOnly = true;
     email.blur();
+    void reportView();
     signal('signup_attempted');
     try {
       const response = await request('signup', {email: address, company: $('company').value, receipt});
