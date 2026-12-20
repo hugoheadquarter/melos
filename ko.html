@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-game="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
+    <meta name="theme-color" content="#101322">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://mrvaqqpqrlvmydevaqgt.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <link rel="canonical" href="https://mymelos.com/ko">
+    <meta property="og:title" content="Get early access · Open-world game for Korean learners">
+    <meta property="og:description" content="Explore Seoul and practice Korean with your own voice. Sign up for early access.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mymelos.com/ko">
+    <meta property="og:image" content="https://mymelos.com/early-access/ko/share.jpg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="720">
+    <meta property="og:image:alt" content="Nighttime gameplay in Seoul.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="description" content="Get early access to an open-world game for Korean learners.">
+    <title>Get early access · Open-world game for Korean learners</title>
+    <link rel="icon" href="data:,">
+    <link rel="preload" href="/early-access/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/early-access/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/early-access/ko/access.css">
+    <link rel="stylesheet" href="/early-access/flow.css">
+    <link rel="preconnect" href="https://mrvaqqpqrlvmydevaqgt.supabase.co" crossorigin>
+    <script src="/early-access/waitlist.js" defer></script>
+    <script src="/early-access/playback.js" defer></script>
+  </head>
+  <body>
+    <div class="street" aria-hidden="true">
+      <picture>
+        <source media="(min-aspect-ratio: 6/5)" srcset="/early-access/ko/seoul-wide.webp">
+        <source media="(min-aspect-ratio: 7/10)" srcset="/early-access/ko/seoul-standard.webp">
+        <img src="/early-access/ko/seoul-portrait.webp" fetchpriority="high" alt="">
+      </picture>
+      <video autoplay muted loop playsinline webkit-playsinline preload="auto" disableremoteplayback disablepictureinpicture tabindex="-1"></video>
+      <noscript>
+        <picture>
+          <source media="(min-aspect-ratio: 6/5)" srcset="/early-access/ko/walk-wide.webp">
+          <source media="(min-aspect-ratio: 7/10)" srcset="/early-access/ko/walk-standard.webp">
+          <img src="/early-access/ko/walk-portrait.webp" alt="">
+        </picture>
+      </noscript>
+    </div>
+    <main>
+      <section id="landing" aria-labelledby="access">
+        <h1 id="access">Get early access</h1>
+        <p>Open-world game for Korean learners</p>
+        <form novalidate>
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" type="email" inputmode="email" placeholder="Enter your email" required
+                 maxlength="254" autocomplete="email" autocapitalize="none" autocorrect="off"
+                 spellcheck="false" enterkeyhint="go" aria-describedby="message">
+          <input id="company" class="sr-only" type="text" tabindex="-1" aria-hidden="true" autocomplete="off">
+          <button type="submit" disabled>Submit</button>
+          <output for="email" id="message" aria-live="polite"></output>
+        </form>
+        <noscript><p>Turn on JavaScript to join the list.</p></noscript>
+      </section>
+      <section id="joined" class="stage" aria-labelledby="welcome" hidden>
+        <h1 id="welcome" tabindex="-1">You’re on the list!</h1>
+        <p id="wave">We’re inviting players in small batches.<br>We’ll email you when your spot opens up.</p>
+        <div class="invitation">
+          <p>Help shape the game around how you learn.</p>
+          <button type="button" class="primary" id="start">Answer 3 quick questions</button>
+          <button type="button" class="skip">Skip for now</button>
+        </div>
+      </section>
+      <section id="survey" class="stage" aria-labelledby="question" hidden>
+        <div class="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span id="step"></span>
+        <h2 id="question" tabindex="-1" aria-describedby="step"></h2>
+        <div id="choices" role="group" aria-labelledby="question"></div>
+        <button type="button" class="skip">Skip for now</button>
+      </section>
+      <section id="done" class="stage" aria-labelledby="finish" hidden>
+        <h1 id="finish" tabindex="-1">See you soon.</h1>
+        <p id="thanks">Thanks for helping shape the game.</p>
+        <p>We’ll email you when your spot opens up.</p>
+        <div id="retry" hidden>
+          <p role="alert">Your spot is saved. Your answers didn’t go through.</p>
+          <button type="button" class="primary">Retry answers</button>
+        </div>
+      </section>
+      <button id="privacy" type="button" aria-haspopup="dialog">Privacy</button>
+    </main>
+    <dialog aria-labelledby="notice">
+      <h2 id="notice">Your privacy</h2>
+      <p>Submit your email to hear about early access to the Korean game. The three questions are optional. We save each answer as you go and use it to guide development.</p>
+      <p>Supabase stores your email, answers, signup time and basic visit details. We use PostHog to measure visits, video loading, signups and survey progress. We send no email addresses to PostHog and don’t record your screen.</p>
+      <p>A random ID in this tab helps us count visits. We use campaign tags, device type and approximate country. We don’t store your IP address in the waitlist.</p>
+      <p>To leave the list or delete your information, email <a href="mailto:support@mymelos.com">support@mymelos.com</a>.</p>
+      <button id="close" type="button" class="primary">Got it</button>
+    </dialog>
+  </body>
+</html>

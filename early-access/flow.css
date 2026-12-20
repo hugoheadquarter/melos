@@ -1,0 +1,166 @@
+/* The questionnaire and the form share the same live, uninterrupted game layer. */
+main { position: relative }
+body[data-stage] .street::after {
+  background: radial-gradient(ellipse 90% 72% at center, #060912d6, #04081564 75%, #0909104d);
+}
+body[data-stage="survey"] .street::after {
+  background: radial-gradient(ellipse max(25rem, 50%) max(30rem, 67%) at center, #070912e8, #03051477 72%, #03040b44);
+}
+main :focus:not(:focus-visible), h1:focus, h2:focus { outline: none }
+main button:disabled { cursor: progress }
+form button:disabled { background: #ebc666 }
+form input[readonly] { opacity: .86 }
+form output { line-height: 1.32 }
+#privacy, .skip {
+  background: none;
+  text-shadow: 0 1px 5px rgb(0 0 0 / .92), 0 1px 12px #03050a;
+  font-weight: 550;
+  color: #fff;
+  min-height: 44px;
+}
+#privacy {
+  position: absolute;
+  bottom: max(env(safe-area-inset-bottom, 0px), .25rem);
+  font-size: .75rem;
+  opacity: .82;
+  text-decoration: underline;
+  text-underline-offset: .15rem;
+}
+body:has(#email:focus) #privacy, body[data-stage="survey"] #privacy { display: none }
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: appear .24s var(--press) both;
+}
+.stage > p { font-size: clamp(.9375rem, .8rem + .6vw, 1.25rem); line-height: 1.55 }
+#joined h1 { font-size: clamp(2rem,min(11.5vw,10.5svh),5.9rem) }
+#done h1 { font-size: clamp(2.2rem,min(13.7vw,11svh),6.1rem) }
+#done p + p { margin-top: .1rem }
+#done #thanks[hidden] + p { margin-top: 1.125rem }
+.invitation, #retry { margin: clamp(1.625rem,5.6svh,3.15rem) auto 0; width: min(100%,23.5rem) }
+.invitation p, #retry p { font-size: clamp(.875rem,.78rem + .4vw,1rem); line-height: 1.4; margin: 0 auto .86rem; font-weight: 550 }
+.primary {
+  min-height: var(--control);
+  width: 100%;
+  border-radius: .875rem;
+  font-size: clamp(1rem,.8rem + .55vw,1.0625rem);
+  line-height: 1.2;
+}
+.skip { margin-top: .48rem; font-size: .9375rem; color: rgb(255 255 255 / .91) }
+#survey { width: min(100%,26rem) }
+.progress { display: flex; gap: .375rem; width: 8.5rem; margin-bottom: .7rem }
+.progress i {
+  height: .25rem;
+  flex: 1;
+  border-radius: 1rem;
+  background-color: rgb(255 255 255 / .32);
+  box-shadow: 0 1px 4px rgb(0 0 0 / .18);
+  transition: background-color .2s;
+}
+.progress i.active { background-color: #ffd153 }
+#step {
+  font-size: .75rem;
+  font-weight: 730;
+  letter-spacing: .075em;
+  color: #ffda70;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px #070811;
+}
+h2 {
+  font-size: clamp(1.4rem,min(7.4vw,5svh),2.125rem);
+  font-weight: 760;
+  line-height: 1.15;
+  letter-spacing: -.043em;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px #070a13;
+  margin: .6rem auto clamp(1rem,3.1svh,1.85rem);
+}
+#choices { display: grid; gap: clamp(.4375rem,1.12svh,.75rem); width: 100% }
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: clamp(3rem,6.55svh,3.875rem);
+  text-align: left;
+  line-height: 1.28;
+  font-size: clamp(.93rem, .8rem + .56vw, 1.0625rem);
+  padding: .58rem 1rem;
+  font-weight: 550;
+  border: 1px solid rgb(255 255 255 / .34);
+  border-radius: .875rem;
+  background-color: rgb(14 17 28 / .78);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 2px 12px rgb(0 0 0 / .11);
+}
+.choice::after {
+  content: '';
+  width: .42rem;
+  height: .42rem;
+  flex: 0 0 auto;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  opacity: .7;
+  transform: translateX(-.15rem) rotate(45deg);
+}
+.choice.selected { color: #1c1504; background: #ffd153; border-color: #ffdc78 }
+dialog {
+  border: 1px solid rgb(255 255 255 / .26);
+  padding: clamp(1.125rem, 5vw, 1.75rem);
+  max-height: 84dvh;
+  overscroll-behavior: contain;
+  width: min(calc(100% - 2.5rem),26rem);
+  background-color: #11141ff5;
+  border-radius: 1.2rem;
+  color: white;
+  margin: auto;
+}
+dialog::backdrop { background: #030410aa }
+dialog h2 { margin: 0 0 1.125rem; font-size: 1.5rem }
+dialog p {
+  font-size: .90625rem;
+  font-weight: 450;
+  line-height: 1.52;
+  margin: 0 0 .875rem;
+  color: #ebeef8;
+  text-wrap: pretty;
+  text-shadow: none;
+}
+dialog a { color: #ffdb77; overflow-wrap: anywhere }
+dialog button { margin-top: .5rem }
+@media (hover:hover) and (pointer:fine) {
+  .choice:not(.selected):hover { background: #313341e0; border-color: #ffffffaa }
+  #privacy:hover, .skip:hover { color: #ffdc78; opacity: 1 }
+}
+@media (max-height:640px) {
+  .choice { min-height: 2.875rem; padding-block: .48rem }
+  .progress { margin-bottom: .4rem }
+  h2 { margin: .4rem auto 1rem }
+  .stage .skip { margin-top: .22rem }
+  .invitation { margin-top: 1.37rem }
+}
+@media (max-height:530px) and (min-width:530px) {
+  #survey { width: min(100%,42rem) }
+  #choices { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem }
+  .choice { font-size: .875rem; padding: .42rem .75rem; min-height: 2.8rem }
+  .progress { display: none }
+  #question { margin: .25rem 0 .85rem }
+  .stage .skip { margin-top: .12rem }
+  #privacy { right: .5rem; bottom: .3rem }
+  main { padding-block: .6rem }
+}
+@media (max-width:350px) {
+  .choice { padding-inline: .8rem; font-size: .875rem }
+  .stage > p, .invitation p { font-size: .875rem }
+}
+@keyframes appear {
+  from { opacity: 0; translate: 0 5px }
+  to { opacity: 1; translate: 0 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage { animation: none }
+  .progress i { transition: none }
+}

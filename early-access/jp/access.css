@@ -1,0 +1,205 @@
+@font-face {
+  font-family: Anton;
+  src: url("../anton-latin.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("../inter-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  font: 100%/1.4 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  background: #101322;
+  color: #fff;
+  --press: cubic-bezier(.23, 1, .32, 1);
+  --gutter: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  --control: clamp(3.25rem, 6.5svh, 3.75rem);
+}
+* { box-sizing: border-box }
+body, h1, p { margin: 0 }
+body { isolation: isolate }
+[hidden] { display: none !important }
+.sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.street, .street::after { inset: 0; pointer-events: none }
+.street { position: fixed; z-index: -1; overflow: hidden }
+/* Safari clips fixed layers at its floating bars. Put the entire scene,
+   including both video fallbacks, in the page behind those bars. */
+html.full-bleed { overflow: hidden }
+.full-bleed body {
+  position: relative;
+  padding-block: var(--above) var(--below);
+  min-height: calc(100dvh + var(--above) + var(--below));
+}
+.full-bleed .street { position: absolute }
+.street img, .street video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 54%;
+}
+.street video { display: block; background: transparent }
+.street video::-webkit-media-controls { display: none !important }
+.street video::-webkit-media-controls-start-playback-button { display: none !important }
+.street::after {
+  position: absolute;
+  content: "";
+  background:
+    radial-gradient(ellipse 93% 30% at 50% 47%, rgb(3 5 13 / .72), rgb(3 5 13 / .36) 52%, transparent 91%),
+    linear-gradient(to bottom, rgb(3 5 14 / .12), rgb(3 5 14 / .11) 68%, rgb(3 5 14 / .24));
+}
+main {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: var(--available-height, 100dvh);
+  padding: 1rem var(--gutter);
+  text-align: center;
+}
+section { width: 100%; min-width: 0 }
+h1 {
+  font: 400 clamp(2rem, min(12.55vw, 10.7svh), 6.625rem)/1.08 Anton, Impact, "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.002em;
+  text-wrap: balance;
+  text-shadow: 0 3px 16px rgb(0 0 0 / .34);
+  transform: skewX(-6deg);
+}
+p {
+  font-size: clamp(1rem, .8rem + .57vw, 1.375rem);
+  font-weight: 520;
+  line-height: 1.38;
+  letter-spacing: -.027em;
+  text-wrap: balance;
+  text-shadow: 0 1px 6px #060914, 0 2px 14px #060914;
+  margin: clamp(.65rem, 1.5svh, 1rem) auto 0;
+}
+form {
+  display: grid;
+  width: min(100%, 23.5rem);
+  gap: .75rem;
+  position: relative;
+  margin: clamp(1.4rem, 3.5svh, 2.125rem) auto 0;
+}
+input, button {
+  font: inherit;
+  letter-spacing: -.02em;
+  text-align: center;
+  appearance: none;
+  border: none;
+  padding: 0 1.125rem;
+  margin: 0;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+form :is(input,button) {
+  min-width: 0;
+  width: 100%;
+  min-height: var(--control);
+  border-radius: .875rem;
+  font-size: 1.0625rem;
+}
+input {
+  background-color: rgb(13 16 26 / .65);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgb(255 255 255 / .53);
+  font-weight: 475;
+  caret-color: white;
+  transition: border-color .16s, background-color .16s;
+}
+input::placeholder { color: rgb(255 255 255 / .84); opacity: 1 }
+input:focus {
+  outline: none;
+  background-color: rgb(12 14 22 / .82);
+  border-color: white;
+  box-shadow: 0 0 0 1px white;
+}
+input[aria-invalid="true"] { border-color: #ffab8d; box-shadow: 0 0 0 1px #ffab8d }
+button {
+  transition: transform .14s var(--press), background-color .16s;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+form button, .primary {
+  background-color: #ffd153;
+  color: #1c1504;
+  font-weight: 730;
+  box-shadow: 0 2px 12px rgb(0 0 0 / .17), inset 0 1px rgb(255 255 255 / .28);
+}
+button:focus-visible { outline: 3px solid white; outline-offset: 4px }
+button:active { transform: scale(.975) }
+output {
+  position: absolute;
+  top: calc(100% + .75rem);
+  width: 100%;
+  font-size: .9375rem;
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: -.015em;
+  color: #fff;
+  text-shadow: 0 1px 4px black, 0 1px 9px black;
+}
+@media (hover: hover) and (pointer: fine) {
+  form button:hover, .primary:hover { background-color: #ffdc78 }
+  input:hover { border-color: rgb(255 255 255 / .9) }
+}
+@media (min-width: 480px) {
+  h1 { font-size: clamp(2rem, min(10vw, 8.6svh), 5.75rem) }
+  p { font-size: clamp(1.125rem, .8rem + .57vw, 1.375rem) }
+}
+@media (min-aspect-ratio: 7/10) and (max-aspect-ratio: 1199/1000),
+       (min-width: 480px) and (min-aspect-ratio: 5/8) and (max-aspect-ratio: 1199/1000) {
+  .street img, .street video { object-position: 50% 67%; height: 101.8% }
+}
+@media (min-aspect-ratio: 6/5) {
+  h1 { font-size: clamp(2rem, min(6.85vw, 10.7svh), 6.625rem) }
+  .street img, .street video { object-position: 34% 77% }
+  .street::after {
+    background:
+      radial-gradient(ellipse max(28rem, 37%) max(21rem, 52%) at 50% 46%, rgb(3 4 11 / .74), rgb(5 6 12 / .43) 52%, transparent 97%),
+      linear-gradient(rgb(5 6 15 / .21), rgb(4 6 14 / .22) 73%, rgb(4 6 14 / .39));
+  }
+  form { width: min(100%, 24rem) }
+}
+@media (max-width: 479px) {
+  form { width: min(88vw, 100%, 22rem); gap: .625rem }
+  form :is(button,input) { font-size: 1rem }
+}
+@media (max-width: 479px) and (max-height: 779px) {
+  :root { --control: 3.125rem }
+  form { margin-top: 1.3rem }
+  p { margin-top: .56rem }
+}
+@media (max-width: 345px) {
+  p { font-size: clamp(.9375rem, 4.68vw, 1rem) }
+  .street img, .street video { object-position: 50% 43% }
+}
+@media (max-height: 680px) {
+  :root { --control: 3rem }
+  form { margin-top: 1.125rem; gap: .55rem }
+  p { margin-top: .5rem }
+}
+@media (max-height: 500px) {
+  :root { --control: 2.875rem }
+  form { width: min(86%, 19rem); margin-top: 1rem }
+  p { font-size: 1rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  input, button { transition: none }
+  button:active { transform: none }
+}
