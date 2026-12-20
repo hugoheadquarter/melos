@@ -63,7 +63,6 @@
         ['woman', 'Woman'],
         ['man', 'Man'],
         ['nonbinary', 'Non-binary'],
-        ['another', 'Another gender'],
         ['prefer_not', 'Prefer not to say']
       ]
     }
