@@ -60,10 +60,11 @@ let active;
 function clipFiles(layout) {
   const base = '/early-access/' + game + '/';
   const name = base + (game === 'ko' ? 'seoul-' : 'shibuya-') + layout;
+  const version = street.dataset.mediaVersion ? '?v=' + street.dataset.mediaVersion : '';
   return {
-    movie: name + '.mp4',
-    light: name + '-light.mp4',
-    animation: base + 'walk-' + layout + '.webp'
+    movie: name + '.mp4' + version,
+    light: name + '-light.mp4' + version,
+    animation: base + 'walk-' + layout + '.webp' + version
   };
 }
 
