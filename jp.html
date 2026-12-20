@@ -22,9 +22,9 @@
     <link rel="preload" href="/early-access/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/early-access/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/early-access/jp/access.css">
-    <link rel="stylesheet" href="/early-access/flow.css?v=2">
+    <link rel="stylesheet" href="/early-access/flow.css?v=3">
     <link rel="preconnect" href="https://mrvaqqpqrlvmydevaqgt.supabase.co" crossorigin>
-    <script src="/early-access/waitlist.js?v=3" defer></script>
+    <script src="/early-access/waitlist.js?v=4" defer></script>
     <script src="/early-access/playback.js" defer></script>
   </head>
   <body>
@@ -63,13 +63,14 @@
         <p id="wave">Due to high demand, we’re sending invites in waves.<br>We’ll email you the moment your spot opens up.</p>
         <div class="invitation">
           <p>Help shape the game around how you learn.</p>
-          <button type="button" class="primary" id="start">Answer 3 quick questions</button>
+          <button type="button" class="primary" id="start">Answer 5 quick questions</button>
         </div>
       </section>
       <section id="survey" class="stage" aria-labelledby="question" hidden>
-        <div class="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="progress" aria-hidden="true"></div>
         <span id="step"></span>
         <h2 id="question" tabindex="-1" aria-describedby="step"></h2>
+        <p id="hint" hidden></p>
         <div id="choices" role="group" aria-labelledby="question"></div>
       </section>
       <section id="done" class="stage" aria-labelledby="finish" hidden>
@@ -85,8 +86,8 @@
     </main>
     <dialog aria-labelledby="notice">
       <h2 id="notice">Your privacy</h2>
-      <p>Submit your email to hear about early access to the Japanese game. The three questions are optional. We save each answer as you go and use it to guide development.</p>
-      <p>Supabase stores your email, answers, signup time and basic visit details. We use PostHog to measure visits, video loading, signups and survey progress. We send no email addresses to PostHog and don’t record your screen.</p>
+      <p>We use your email for early access to the Japanese game. The five optional questions help us understand our audience and design the game. You can choose “Prefer not to say” for gender.</p>
+      <p>Supabase stores your email, signup time, basic visit details and each answer as you go. We use PostHog to measure visits, video playback, signups and survey responses. We don’t send your email or gender to PostHog. We don’t record your screen.</p>
       <p>A random ID in this tab helps us count visits. We use campaign tags, device type and approximate country. We don’t store your IP address in the waitlist.</p>
       <p>To leave the list or delete your information, email <a href="mailto:support@mymelos.com">support@mymelos.com</a>.</p>
       <button id="close" type="button" class="primary">Got it</button>

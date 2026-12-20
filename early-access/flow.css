@@ -73,6 +73,13 @@ h2 {
   text-shadow: 0 2px 12px #070a13;
   margin: .6rem auto clamp(1rem,3.1svh,1.85rem);
 }
+#survey #hint {
+  max-width: 21rem;
+  margin: -.3rem auto 1.2rem;
+  font-size: .9375rem;
+  line-height: 1.4;
+  color: #f4f5fb;
+}
 #choices { display: grid; gap: clamp(.4375rem,1.12svh,.75rem); width: 100% }
 .choice {
   display: flex;
@@ -143,6 +150,8 @@ dialog button { margin-top: .5rem }
   .choice { font-size: .875rem; padding: .42rem .75rem; min-height: 2.8rem }
   .progress { display: none }
   #question { margin: .25rem 0 .85rem }
+  #survey #hint { font-size: .875rem; max-width: 32rem; margin-bottom: .8rem }
+  #choices .choice:last-child:nth-child(odd) { grid-column: 1 / -1 }
   #privacy { right: .5rem; bottom: .3rem }
   main { padding-block: .6rem }
 }

@@ -15,6 +15,7 @@
   const qa = params.get('qa') === '1';
   const privateMode = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
   const storageKey = 'early_access_' + game + (qa ? '_qa' : '');
+  const surveyVersion = 2;
   const questions = [
     {
       key: 'level', title: 'How much ' + language + ' do you speak?',
@@ -46,8 +47,29 @@
         ['family', 'Talking to family or a partner'],
         ['fun', 'Just for fun']
       ]
+    },
+    {
+      key: 'open_world', title: 'Have you ever played an open‑world game?',
+      hint: 'In these games, you can explore freely and choose what to do next.',
+      choices: [
+        ['yes', 'Yes'],
+        ['no', 'No'],
+        ['unsure', 'I’m not sure']
+      ]
+    },
+    {
+      key: 'gender', title: 'What’s your gender?',
+      choices: [
+        ['woman', 'Woman'],
+        ['man', 'Man'],
+        ['nonbinary', 'Non-binary'],
+        ['another', 'Another gender'],
+        ['prefer_not', 'Prefer not to say']
+      ]
     }
   ];
+  const progress = document.querySelector('.progress');
+  progress.replaceChildren(...questions.map(() => document.createElement('i')));
 
   // One random identifier per game and tab. Never store an address or survey token here.
   function randomHex(n) {
@@ -87,7 +109,7 @@
   const details = privateMode ? {source: 'private'} : {
     source: channel(), device, medium: tag('medium'), campaign: tag('campaign'), content: tag('content')
   };
-  const base = { game, visitor: visitorId(), qa, private: privateMode, ...details };
+  const base = { game, visitor: visitorId(), qa, private: privateMode, survey_version: surveyVersion, ...details };
   const elapsed = () => Math.round(performance.now() / 1000);
   async function request(op, data, ttl = 10500) {
     const controller = new AbortController();
@@ -222,8 +244,11 @@
   function ask() {
     const question = questions[index];
     $('step').textContent = 'Question ' + (index + 1) + ' of ' + questions.length;
-    document.querySelectorAll('.progress i').forEach((el, i) => el.classList.toggle('active', i <= index));
+    Array.from(progress.children).forEach((el, i) => el.classList.toggle('active', i <= index));
     $('question').textContent = question.title;
+    $('hint').textContent = question.hint || '';
+    $('hint').hidden = !question.hint;
+    $('question').setAttribute('aria-describedby', question.hint ? 'step hint' : 'step');
     const controls = question.choices.map(([value, label]) => {
       const button = document.createElement('button');
       button.type = 'button';
