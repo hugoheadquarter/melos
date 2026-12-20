@@ -22,9 +22,9 @@
     <link rel="preload" href="/early-access/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/early-access/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/early-access/jp/access.css">
-    <link rel="stylesheet" href="/early-access/flow.css">
+    <link rel="stylesheet" href="/early-access/flow.css?v=2">
     <link rel="preconnect" href="https://mrvaqqpqrlvmydevaqgt.supabase.co" crossorigin>
-    <script src="/early-access/waitlist.js?v=2" defer></script>
+    <script src="/early-access/waitlist.js?v=3" defer></script>
     <script src="/early-access/playback.js" defer></script>
   </head>
   <body>
@@ -64,7 +64,6 @@
         <div class="invitation">
           <p>Help shape the game around how you learn.</p>
           <button type="button" class="primary" id="start">Answer 3 quick questions</button>
-          <button type="button" class="skip">Skip for now</button>
         </div>
       </section>
       <section id="survey" class="stage" aria-labelledby="question" hidden>
@@ -72,11 +71,10 @@
         <span id="step"></span>
         <h2 id="question" tabindex="-1" aria-describedby="step"></h2>
         <div id="choices" role="group" aria-labelledby="question"></div>
-        <button type="button" class="skip">Skip for now</button>
       </section>
       <section id="done" class="stage" aria-labelledby="finish" hidden>
         <h1 id="finish" tabindex="-1">See you soon.</h1>
-        <p id="thanks">Thanks for helping shape the game.</p>
+        <p>Thanks for helping shape the game.</p>
         <p>We’ll email you when your spot opens up.</p>
         <div id="retry" hidden>
           <p role="alert">Your spot is saved. Your answers didn’t go through.</p>

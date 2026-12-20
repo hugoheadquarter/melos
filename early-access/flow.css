@@ -11,14 +11,12 @@ main button:disabled { cursor: progress }
 form button:disabled { background: #ebc666 }
 form input[readonly] { opacity: .86 }
 form output { line-height: 1.32 }
-#privacy, .skip {
+#privacy {
   background: none;
   text-shadow: 0 1px 5px rgb(0 0 0 / .92), 0 1px 12px #03050a;
   font-weight: 550;
   color: #fff;
   min-height: 44px;
-}
-#privacy {
   position: absolute;
   bottom: max(env(safe-area-inset-bottom, 0px), .25rem);
   font-size: .75rem;
@@ -38,7 +36,6 @@ body:has(#email:focus) #privacy, body[data-stage="survey"] #privacy { display: n
 #joined h1 { font-size: clamp(2rem,min(11.5vw,10.5svh),5.9rem) }
 #done h1 { font-size: clamp(2.2rem,min(13.7vw,11svh),6.1rem) }
 #done p + p { margin-top: .1rem }
-#done #thanks[hidden] + p { margin-top: 1.125rem }
 .invitation, #retry { margin: clamp(1.625rem,5.6svh,3.15rem) auto 0; width: min(100%,23.5rem) }
 .invitation p, #retry p { font-size: clamp(.875rem,.78rem + .4vw,1rem); line-height: 1.4; margin: 0 auto .86rem; font-weight: 550 }
 .primary {
@@ -48,7 +45,6 @@ body:has(#email:focus) #privacy, body[data-stage="survey"] #privacy { display: n
   font-size: clamp(1rem,.8rem + .55vw,1.0625rem);
   line-height: 1.2;
 }
-.skip { margin-top: .48rem; font-size: .9375rem; color: rgb(255 255 255 / .91) }
 #survey { width: min(100%,26rem) }
 .progress { display: flex; gap: .375rem; width: 8.5rem; margin-bottom: .7rem }
 .progress i {
@@ -133,13 +129,12 @@ dialog a { color: #ffdb77; overflow-wrap: anywhere }
 dialog button { margin-top: .5rem }
 @media (hover:hover) and (pointer:fine) {
   .choice:not(.selected):hover { background: #313341e0; border-color: #ffffffaa }
-  #privacy:hover, .skip:hover { color: #ffdc78; opacity: 1 }
+  #privacy:hover { color: #ffdc78; opacity: 1 }
 }
 @media (max-height:640px) {
   .choice { min-height: 2.875rem; padding-block: .48rem }
   .progress { margin-bottom: .4rem }
   h2 { margin: .4rem auto 1rem }
-  .stage .skip { margin-top: .22rem }
   .invitation { margin-top: 1.37rem }
 }
 @media (max-height:530px) and (min-width:530px) {
@@ -148,7 +143,6 @@ dialog button { margin-top: .5rem }
   .choice { font-size: .875rem; padding: .42rem .75rem; min-height: 2.8rem }
   .progress { display: none }
   #question { margin: .25rem 0 .85rem }
-  .stage .skip { margin-top: .12rem }
   #privacy { right: .5rem; bottom: .3rem }
   main { padding-block: .6rem }
 }

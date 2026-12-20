@@ -203,9 +203,8 @@
   let index = 0;
   let picking = false;
   let finished = false;
-  let skipped = false;
   async function saveAnswers(last = false) {
-    const state = { receipt, answers: {...answers}, skip: skipped };
+    const state = { receipt, answers: {...answers} };
     try {
       await request('survey', state);
     } catch {
@@ -214,11 +213,9 @@
       catch { $('retry').hidden = false; }
     }
   }
-  function finish(skip) {
+  function finish() {
     if (finished) return;
     finished = true;
-    skipped = skip;
-    $('thanks').textContent = skip ? 'You’re on the list.' : 'Thanks for helping shape the game.';
     show('done', 'finish');
     void saveAnswers(true);
   }
@@ -240,7 +237,7 @@
         const last = ++index === questions.length;
         if (!last) void saveAnswers();
         setTimeout(() => {
-          if (last) finish(false);
+          if (last) finish();
           else ask();
           picking = false;
         }, 145);
@@ -255,9 +252,6 @@
     ask();
     void saveAnswers();
   }, {once:true});
-  document.querySelectorAll('.skip').forEach(button => {
-    button.addEventListener('click', () => { if (!picking && saved) finish(true); });
-  });
   $('retry').querySelector('button').addEventListener('click', async () => {
     $('retry').hidden = true;
     await saveAnswers(true);
